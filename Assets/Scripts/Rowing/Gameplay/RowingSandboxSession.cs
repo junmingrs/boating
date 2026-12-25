@@ -1,0 +1,146 @@
+using Rowing.Boat;
+using Rowing.Camera;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+namespace Rowing.Gameplay
+{
+    public sealed class RowingSandboxSession : MonoBehaviour
+    {
+        [SerializeField] private RowingBoatController boat;
+        [SerializeField] private RowingSandboxCamera cameraModes;
+        [SerializeField] private UnityEngine.Camera mapCamera;
+        private RowingCollisionTracker collisions;
+        private Vector3 startingPosition;
+        private Quaternion startingRotation;
+        private RenderTexture mapTexture;
+        private float countdown = 3f;
+        private float elapsed;
+        private bool finished;
+        private bool paused;
+        public RowingRunResult? Result { get; private set; }
+
+        private void Awake()
+        {
+            if (boat != null)
+            {
+                startingPosition = boat.transform.position;
+                startingRotation = boat.transform.rotation;
+                collisions = boat.GetComponent<RowingCollisionTracker>();
+            }
+            if (mapCamera == null) return;
+            mapTexture = new RenderTexture(256, 256, 16) { name = "Rowing Minimap" };
+            mapCamera.targetTexture = mapTexture;
+        }
+
+        private void Update()
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard != null)
+            {
+                if (keyboard.escapeKey.wasPressedThisFrame && !finished)
+                {
+                    paused = !paused;
+                    Time.timeScale = paused ? 0f : 1f;
+                }
+                if (keyboard.rKey.wasPressedThisFrame)
+                {
+                    Retry();
+                    return;
+                }
+                if (keyboard.fKey.wasPressedThisFrame && !finished && boat != null)
+                    RecoverBoat();
+            }
+            if (paused || finished) return;
+            if (countdown > 0f)
+            {
+                countdown -= Time.deltaTime;
+                if (countdown <= 0f) boat.enabled = true;
+            }
+            else elapsed += Time.deltaTime;
+
+            if (mapCamera != null && boat != null)
+            {
+                var p = boat.transform.position;
+                mapCamera.transform.position = new Vector3(p.x, 65f, p.z);
+            }
+        }
+
+        public void Finish()
+        {
+            if (finished || countdown > 0f) return;
+            finished = true;
+            boat.enabled = false;
+            Result = new RowingRunResult(elapsed, collisions != null ? collisions.Count : 0,
+                cameraModes != null && cameraModes.Cooperative);
+        }
+
+        public void Retry()
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene("RowingSandbox");
+        }
+
+        public void ReturnToMenu()
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene("RowingMainMenu");
+        }
+
+        private void RecoverBoat()
+        {
+            var body = boat.GetComponent<Rigidbody>();
+            body.position = startingPosition;
+            body.rotation = startingRotation;
+            body.linearVelocity = Vector3.zero;
+            body.angularVelocity = Vector3.zero;
+            // Recovery does not reset elapsed time or collisions.
+        }
+
+        private void OnGUI()
+        {
+            var style = new GUIStyle(GUI.skin.label) { fontSize = 18, normal = { textColor = Color.white } };
+            if (mapTexture != null)
+            {
+                GUI.Box(new Rect(8f, 8f, 174f, 193f), "");
+                GUI.DrawTexture(new Rect(16f, 16f, 158f, 158f), mapTexture);
+                GUI.Label(new Rect(16f, 174f, 160f, 22f), "N ↑   Minimap", style);
+            }
+            string status = finished ? "FINISHED" : paused ? "PAUSED" :
+                countdown > 0f ? Mathf.CeilToInt(countdown).ToString() :
+                elapsed.ToString("F1") + " s";
+            GUI.Box(new Rect(Screen.width - 165f, 8f, 157f, 35f), status);
+            if (finished || paused)
+            {
+                float x = Screen.width / 2f - 135f;
+                float y = Screen.height / 2f - 75f;
+                string summary = finished && Result.HasValue
+                    ? "Finished in " + Result.Value.Seconds.ToString("F1") + "s\n" +
+                      "Collisions: " + Result.Value.Collisions + "\n" +
+                      (Result.Value.Cooperative ? "Co-op" : "Solo")
+                    : "PAUSED";
+                GUI.Box(new Rect(x, y, 270f, 155f), summary);
+                if (GUI.Button(new Rect(x + 15f, y + 75f, 115f, 40f), "Retry")) Retry();
+                if (GUI.Button(new Rect(x + 140f, y + 75f, 115f, 40f), "Main menu")) ReturnToMenu();
+            }
+            GUI.Label(new Rect(12f, Screen.height - 64f, 760f, 58f),
+                "Q/A left • E/D right • C view • Tab solo/co-op • Esc pause • F recover • R restart\n" +
+                (cameraModes != null && cameraModes.Cooperative ? "CO-OP" : "SOLO") + "  |  " +
+                (cameraModes != null && cameraModes.FirstPerson ? "FIRST PERSON" : "THIRD PERSON") +
+                "  |  Speed " + (boat != null ? boat.Speed.ToString("F1") : "0") +
+                " m/s  |  Collisions " + (collisions != null ? collisions.Count : 0), style);
+        }
+
+        private void OnDestroy()
+        {
+            Time.timeScale = 1f;
+            if (mapCamera != null) mapCamera.targetTexture = null;
+            if (mapTexture != null)
+            {
+                mapTexture.Release();
+                Destroy(mapTexture);
+            }
+        }
+    }
+}
