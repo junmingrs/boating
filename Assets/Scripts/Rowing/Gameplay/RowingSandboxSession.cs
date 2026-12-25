@@ -138,6 +138,7 @@ namespace Rowing.Gameplay
             if (mapCamera != null) mapCamera.targetTexture = null;
             if (mapTexture != null)
             {
+                if (RenderTexture.active == mapTexture) RenderTexture.active = null;
                 mapTexture.Release();
                 Destroy(mapTexture);
             }
