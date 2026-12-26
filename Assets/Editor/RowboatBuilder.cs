@@ -3,6 +3,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Rowing.Boat;
 
 // Repeatable editor-side builder for the original placeholder boat. Never runs in a player build.
 [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
@@ -142,12 +143,30 @@ public static class RowboatBuilder
             var pivot = boat.transform.Find(side < 0 ? "Left Oar Pivot" : "Right Oar Pivot");
             Undo.RecordObject(pivot, "Align rowing oar");
             pivot.localPosition = new Vector3(side * .96f, .17f, -.25f);
+            var marker = pivot.GetComponent<RowingOarCollisionPart>();
+            if (marker == null) marker = Undo.AddComponent<RowingOarCollisionPart>(pivot.gameObject);
+            var serializedMarker = new SerializedObject(marker);
+            serializedMarker.FindProperty("leftOar").boolValue = side < 0;
+            serializedMarker.ApplyModifiedProperties();
+            var shaft = pivot.Find("Oar Shaft");
+            if (shaft != null && shaft.GetComponent<Collider>() == null)
+            {
+                var shaftCollider = Undo.AddComponent<CapsuleCollider>(shaft.gameObject);
+                shaftCollider.direction = 1;
+                shaftCollider.radius = 1f;
+                shaftCollider.height = 2f;
+            }
             if (pivot.Find("Paddle Blade") == null)
                 Undo.RegisterCreatedObjectUndo(Cube("Paddle Blade", pivot,
                     new Vector3(side * 2.28f, -.10f, 0f), new Vector3(.48f, .055f, .28f), oar), "Add paddle blade");
+            var blade = pivot.Find("Paddle Blade");
+            if (blade != null && blade.GetComponent<Collider>() == null)
+                Undo.AddComponent<BoxCollider>(blade.gameObject);
         }
         Undo.RecordObject(boat.GetComponent<BoxCollider>(), "Match boat collider");
         boat.GetComponent<BoxCollider>().size = new Vector3(1.86f, .72f, 3.8f);
+        Undo.RecordObject(boat.GetComponent<Rigidbody>(), "Enable oar sweep collision");
+        boat.GetComponent<Rigidbody>().collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
         PrefabUtility.ApplyPrefabInstance(boat, InteractionMode.AutomatedAction);
         boat.transform.position = new Vector3(0f, .4f, -22f);
         EditorSceneManager.SaveScene(SceneManager.GetActiveScene());

@@ -240,6 +240,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c0969898f100e388996e33e702db2f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rowing.Gameplay.RowingMainMenu
+  courses:
+  - {fileID: 11400000, guid: 438aec90c4128fae0b6e599b8ac8f4b8, type: 2}
+  - {fileID: 11400000, guid: a4489fbf33bdca49ca28f55dd10b7413, type: 2}
+  - {fileID: 11400000, guid: dca7c9cdc3e63ad6bb723489f42cdbfc, type: 2}
+  - {fileID: 11400000, guid: cdd28f28266c4c0a787567754d997d6c, type: 2}
 --- !u!4 &1987098237
 Transform:
   m_ObjectHideFlags: 0

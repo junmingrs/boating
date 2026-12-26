@@ -11,7 +11,8 @@ namespace Rowing.Gameplay
         private void OnTriggerEnter(Collider other)
         {
             var boat = other.GetComponentInParent<RowingBoatController>();
-            if (boat == null) return;
+            // Compound oar colliders must not cross the finish on behalf of the hull.
+            if (boat == null || other != boat.GetComponent<BoxCollider>()) return;
             var body = boat.GetComponent<Rigidbody>();
             if (body != null && Vector3.Dot(body.linearVelocity, transform.forward) > 0.1f)
                 session.Finish();

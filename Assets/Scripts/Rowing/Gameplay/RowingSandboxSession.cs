@@ -11,6 +11,8 @@ namespace Rowing.Gameplay
         [SerializeField] private RowingBoatController boat;
         [SerializeField] private RowingSandboxCamera cameraModes;
         [SerializeField] private UnityEngine.Camera mapCamera;
+        [SerializeField] private RowingCourseDefinition courseDefinition;
+        [SerializeField] private RowingCheckpoint[] checkpoints;
         private RowingCollisionTracker collisions;
         private Vector3 startingPosition;
         private Quaternion startingRotation;
@@ -19,10 +21,15 @@ namespace Rowing.Gameplay
         private float elapsed;
         private bool finished;
         private bool paused;
+        private int nextCheckpoint;
         public RowingRunResult? Result { get; private set; }
+        public int CheckpointsPassed => nextCheckpoint;
+        public int CheckpointCount => checkpoints != null ? checkpoints.Length : 0;
 
         private void Awake()
         {
+            if (courseDefinition != null)
+                RowingGameSelection.Course = courseDefinition;
             if (boat != null)
             {
                 startingPosition = boat.transform.position;
@@ -63,23 +70,39 @@ namespace Rowing.Gameplay
             if (mapCamera != null && boat != null)
             {
                 var p = boat.transform.position;
-                mapCamera.transform.position = new Vector3(p.x, 65f, p.z);
+                // Keep the map north-up while showing more of the channel ahead.
+                mapCamera.transform.position = new Vector3(p.x, 65f, p.z + 8f);
             }
         }
 
         public void Finish()
         {
-            if (finished || countdown > 0f) return;
+            if (finished || countdown > 0f || nextCheckpoint < CheckpointCount) return;
             finished = true;
             boat.enabled = false;
+            var course = RowingGameSelection.Course;
             Result = new RowingRunResult(elapsed, collisions != null ? collisions.Count : 0,
-                cameraModes != null && cameraModes.Cooperative);
+                cameraModes != null && cameraModes.Cooperative, course != null ? course.CourseId : "training",
+                course != null ? course.Difficulty : RowingDifficulty.Training);
+        }
+
+        public void PassCheckpoint(RowingCheckpoint checkpoint)
+        {
+            if (finished || countdown > 0f || nextCheckpoint >= CheckpointCount ||
+                checkpoints[nextCheckpoint] != checkpoint || checkpoint.Order != nextCheckpoint)
+                return;
+            nextCheckpoint++;
+            // A recovery keeps run time and impact count, but never forces a player
+            // who cleared several gates to repeat the entire course.
+            startingPosition = checkpoint.transform.position + checkpoint.transform.forward * 4f;
+            startingPosition.y = boat.transform.position.y;
+            startingRotation = checkpoint.transform.rotation;
         }
 
         public void Retry()
         {
             Time.timeScale = 1f;
-            SceneManager.LoadScene("RowingSandbox");
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
         public void ReturnToMenu()
@@ -103,9 +126,10 @@ namespace Rowing.Gameplay
             var style = new GUIStyle(GUI.skin.label) { fontSize = 18, normal = { textColor = Color.white } };
             if (mapTexture != null)
             {
-                GUI.Box(new Rect(8f, 8f, 174f, 193f), "");
-                GUI.DrawTexture(new Rect(16f, 16f, 158f, 158f), mapTexture);
-                GUI.Label(new Rect(16f, 174f, 160f, 22f), "N ↑   Minimap", style);
+                float mapSize = Mathf.Clamp(Screen.width * 0.115f, 170f, 256f);
+                GUI.Box(new Rect(8f, 8f, mapSize + 16f, mapSize + 43f), "");
+                GUI.DrawTexture(new Rect(16f, 16f, mapSize, mapSize), mapTexture);
+                GUI.Label(new Rect(16f, mapSize + 20f, mapSize, 25f), "N ↑   MINIMAP", style);
             }
             string status = finished ? "FINISHED" : paused ? "PAUSED" :
                 countdown > 0f ? Mathf.CeilToInt(countdown).ToString() :
@@ -118,18 +142,21 @@ namespace Rowing.Gameplay
                 string summary = finished && Result.HasValue
                     ? "Finished in " + Result.Value.Seconds.ToString("F1") + "s\n" +
                       "Collisions: " + Result.Value.Collisions + "\n" +
-                      (Result.Value.Cooperative ? "Co-op" : "Solo")
+                      Result.Value.Difficulty + " / " + (Result.Value.Cooperative ? "Co-op" : "Solo")
                     : "PAUSED";
                 GUI.Box(new Rect(x, y, 270f, 155f), summary);
                 if (GUI.Button(new Rect(x + 15f, y + 75f, 115f, 40f), "Retry")) Retry();
                 if (GUI.Button(new Rect(x + 140f, y + 75f, 115f, 40f), "Main menu")) ReturnToMenu();
             }
-            GUI.Label(new Rect(12f, Screen.height - 64f, 760f, 58f),
+            float footerWidth = Mathf.Min(776f, Screen.width - 16f);
+            GUI.Box(new Rect(8f, Screen.height - 82f, footerWidth, 74f), "");
+            GUI.Label(new Rect(16f, Screen.height - 68f, footerWidth - 16f, 62f),
                 "Q/A left • E/D right • C view • Tab solo/co-op • Esc pause • F recover • R restart\n" +
                 (cameraModes != null && cameraModes.Cooperative ? "CO-OP" : "SOLO") + "  |  " +
                 (cameraModes != null && cameraModes.FirstPerson ? "FIRST PERSON" : "THIRD PERSON") +
                 "  |  Speed " + (boat != null ? boat.Speed.ToString("F1") : "0") +
-                " m/s  |  Collisions " + (collisions != null ? collisions.Count : 0), style);
+                " m/s  |  Collisions " + (collisions != null ? collisions.Count : 0) +
+                "  |  Checkpoints " + nextCheckpoint + "/" + CheckpointCount, style);
         }
 
         private void OnDestroy()
@@ -139,7 +166,6 @@ namespace Rowing.Gameplay
             if (mapTexture != null)
             {
                 if (RenderTexture.active == mapTexture) RenderTexture.active = null;
-                mapTexture.Release();
                 Destroy(mapTexture);
             }
         }

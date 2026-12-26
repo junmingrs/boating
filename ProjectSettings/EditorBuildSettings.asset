@@ -14,5 +14,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/RowingSandbox.unity
     guid: 9074bb78380a1dbd7a60e4cbc84291b7
+  - enabled: 1
+    path: Assets/Scenes/WillowLake.unity
+    guid: 9b82ba4ffab0020a9b7fd3f43b218483
+  - enabled: 1
+    path: Assets/Scenes/TimberCreek.unity
+    guid: af0b901c3b8883bdeaf0534e64e7e171
+  - enabled: 1
+    path: Assets/Scenes/SerpentGorge.unity
+    guid: 1671d6b3ceffa5904ad1cd4bb095d57e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

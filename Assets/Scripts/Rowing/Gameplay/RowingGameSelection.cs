@@ -5,6 +5,7 @@ namespace Rowing.Gameplay
     public static partial class RowingGameSelection
     {
         public static bool Cooperative { get; set; }
+        public static RowingCourseDefinition Course { get; set; }
     }
 
     public readonly struct RowingRunResult
@@ -12,12 +13,17 @@ namespace Rowing.Gameplay
         public readonly float Seconds;
         public readonly int Collisions;
         public readonly bool Cooperative;
+        public readonly string CourseId;
+        public readonly RowingDifficulty Difficulty;
 
-        public RowingRunResult(float seconds, int collisions, bool cooperative)
+        public RowingRunResult(float seconds, int collisions, bool cooperative,
+            string courseId, RowingDifficulty difficulty)
         {
             Seconds = seconds;
             Collisions = collisions;
             Cooperative = cooperative;
+            CourseId = courseId;
+            Difficulty = difficulty;
         }
     }
 }
