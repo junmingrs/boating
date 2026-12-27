@@ -11,7 +11,7 @@ namespace Rowing.Camera
         [SerializeField] private UnityEngine.Camera soloFirstPerson;
         [SerializeField] private UnityEngine.Camera leftFirstPerson;
         [SerializeField] private UnityEngine.Camera rightFirstPerson;
-        [SerializeField] private float followSpeed = 6f;
+        [SerializeField] private float followSpeed = 3f;
 
         private bool firstPerson;
         private bool cooperative;

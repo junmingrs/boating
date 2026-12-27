@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 // Visual geometry only. Existing rocks, banks and tree placement are untouched.
@@ -58,6 +59,13 @@ public static class RowingSceneryPolish
             sun.intensity = name == "WillowLake" ? 1.45f : name == "TimberCreek" ? 1.35f : 1.3f;
             sun.color = name == "WillowLake" ? new Color(1f, .95f, .84f) :
                 name == "TimberCreek" ? new Color(1f, .95f, .88f) : new Color(.87f, .94f, 1f);
+            // The shared minimap needs geometry, not an extra shadow pass or post-processing.
+            var map = GameObject.Find("Minimap Camera");
+            if (map == null) throw new InvalidOperationException(name + " is missing its minimap.");
+            var mapData = map.GetComponent<UniversalAdditionalCameraData>();
+            if (mapData == null) mapData = map.AddComponent<UniversalAdditionalCameraData>();
+            mapData.renderShadows = false;
+            mapData.renderPostProcessing = false;
             EditorSceneManager.SaveScene(scene);
             Debug.Log(name + ": faceted " + count + " rocks and tuned sunlight.");
         }

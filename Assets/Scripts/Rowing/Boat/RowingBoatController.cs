@@ -14,9 +14,16 @@ namespace Rowing.Boat
         [SerializeField, Min(0f)] private float thrust = 85f;
         [SerializeField, Range(0f, 1f)] private float reverseMultiplier = 0.7f;
         [SerializeField, Min(0f)] private float forwardDrag = 7f;
+        [SerializeField, Min(0f)] private float fastWaterDrag = 2.4f;
         [SerializeField, Min(0f)] private float lateralDrag = 35f;
         [SerializeField, Min(0f)] private float angularDamping = 16f;
+        [SerializeField, Min(0f)] private float idleAngularDamping = 14f;
+        [SerializeField, Min(0f)] private float pairedStrokeDamping = 110f;
+        [SerializeField, Min(0f)] private float maxImpactYawRate = 0.8f;
+        [SerializeField, Min(0.1f)] private float comfortableYawRate = 1f;
+        [SerializeField, Min(0f)] private float excessYawDrag = 650f;
         [SerializeField, Min(0.1f)] private float maxHorizontalSpeed = 9f;
+        [SerializeField, Min(0f)] private float speedLimitDrag = 400f;
 
         private Rigidbody body;
         private IRowingInput input;
@@ -57,12 +64,27 @@ namespace Rowing.Boat
             Vector3 velocity = body.linearVelocity;
             Vector3 localVelocity = transform.InverseTransformDirection(velocity);
             body.AddForce(transform.TransformDirection(new Vector3(
-                -localVelocity.x * lateralDrag, 0f, -localVelocity.z * forwardDrag)));
-            body.AddTorque(Vector3.up * (-body.angularVelocity.y * angularDamping));
+                -localVelocity.x * lateralDrag, 0f,
+                -localVelocity.z * (forwardDrag + Mathf.Abs(localVelocity.z) * fastWaterDrag))));
+            // Let an active stroke swing the hull, but let the water settle
+            // residual spin when both rowers release their oars.
+            float engagement = Mathf.Max(Mathf.Abs(sample.Left), Mathf.Abs(sample.Right));
+            body.AddTorque(Vector3.up * (-body.angularVelocity.y *
+                (angularDamping + idleAngularDamping * (1f - engagement))));
+            // Matching forward strokes straighten residual yaw without snapping
+            // the hull to a heading or moving it toward a course centerline.
+            float matchedForward = Mathf.Max(0f, Mathf.Min(sample.Left, sample.Right) -
+                Mathf.Abs(sample.Left - sample.Right));
+            body.AddTorque(Vector3.up *
+                (-body.angularVelocity.y * pairedStrokeDamping * matchedForward));
+            float yaw = body.angularVelocity.y;
+            if (Mathf.Abs(yaw) > comfortableYawRate)
+                body.AddTorque(Vector3.up * (-Mathf.Sign(yaw) *
+                    (Mathf.Abs(yaw) - comfortableYawRate) * excessYawDrag));
 
             Vector3 horizontal = Vector3.ProjectOnPlane(velocity, Vector3.up);
             if (horizontal.magnitude > maxHorizontalSpeed)
-                body.AddForce(-horizontal.normalized * (horizontal.magnitude - maxHorizontalSpeed) * lateralDrag);
+                body.AddForce(-horizontal.normalized * (horizontal.magnitude - maxHorizontalSpeed) * speedLimitDrag);
         }
 
         private void ApplyOar(float intensity, Vector3 point)
@@ -70,6 +92,25 @@ namespace Rowing.Boat
             float scale = intensity < 0f ? reverseMultiplier : 1f;
             body.AddForceAtPosition(transform.forward * (intensity * scale * thrust),
                 transform.TransformPoint(point), ForceMode.Force);
+        }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            LimitImpactSpin();
+        }
+
+        private void OnCollisionStay(Collision collision)
+        {
+            LimitImpactSpin();
+        }
+
+        private void LimitImpactSpin()
+        {
+            // Banks can push the bow sideways, but must not wind the hull up
+            // into an uncontrollable spin while it is in contact with a wall.
+            var yaw = body.angularVelocity;
+            yaw.y = Mathf.Clamp(yaw.y, -maxImpactYawRate, maxImpactYawRate);
+            body.angularVelocity = yaw;
         }
     }
 }

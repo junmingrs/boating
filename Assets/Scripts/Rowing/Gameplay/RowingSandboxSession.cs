@@ -137,21 +137,34 @@ namespace Rowing.Gameplay
             GUI.Box(new Rect(Screen.width - 165f, 8f, 157f, 35f), status);
             if (finished || paused)
             {
-                float x = Screen.width / 2f - 135f;
-                float y = Screen.height / 2f - 75f;
-                string summary = finished && Result.HasValue
-                    ? "Finished in " + Result.Value.Seconds.ToString("F1") + "s\n" +
-                      "Collisions: " + Result.Value.Collisions + "\n" +
-                      Result.Value.Difficulty + " / " + (Result.Value.Cooperative ? "Co-op" : "Solo")
-                    : "PAUSED";
-                GUI.Box(new Rect(x, y, 270f, 155f), summary);
-                if (GUI.Button(new Rect(x + 15f, y + 75f, 115f, 40f), "Retry")) Retry();
-                if (GUI.Button(new Rect(x + 140f, y + 75f, 115f, 40f), "Main menu")) ReturnToMenu();
+                const float width = 270f;
+                const float height = 155f;
+                float scale = Mathf.Min(Screen.height * .8f / height, Screen.width * .9f / width);
+                var previousMatrix = GUI.matrix;
+                GUI.matrix = Matrix4x4.TRS(
+                    new Vector3((Screen.width - width * scale) * .5f,
+                        (Screen.height - height * scale) * .5f, 0f),
+                    Quaternion.identity, new Vector3(scale, scale, 1f));
+                try
+                {
+                    string summary = finished && Result.HasValue
+                        ? "Finished in " + Result.Value.Seconds.ToString("F1") + "s\n" +
+                          "Collisions: " + Result.Value.Collisions + "\n" +
+                          Result.Value.Difficulty + " / " + (Result.Value.Cooperative ? "Co-op" : "Solo")
+                        : "PAUSED";
+                    GUI.Box(new Rect(0f, 0f, width, height), summary);
+                    if (GUI.Button(new Rect(15f, 75f, 115f, 40f), "Retry")) Retry();
+                    if (GUI.Button(new Rect(140f, 75f, 115f, 40f), "Main menu")) ReturnToMenu();
+                }
+                finally
+                {
+                    GUI.matrix = previousMatrix;
+                }
             }
-            float footerWidth = Mathf.Min(776f, Screen.width - 16f);
+            float footerWidth = Mathf.Min(960f, Screen.width - 16f);
             GUI.Box(new Rect(8f, Screen.height - 82f, footerWidth, 74f), "");
             GUI.Label(new Rect(16f, Screen.height - 68f, footerWidth - 16f, 62f),
-                "Q/A left • E/D right • C view • Tab solo/co-op • Esc pause • F recover • R restart\n" +
+                "Q+E sync forward • Q/E alone steer • A+D reverse • C view • Tab mode • Esc pause • F recover • R retry\n" +
                 (cameraModes != null && cameraModes.Cooperative ? "CO-OP" : "SOLO") + "  |  " +
                 (cameraModes != null && cameraModes.FirstPerson ? "FIRST PERSON" : "THIRD PERSON") +
                 "  |  Speed " + (boat != null ? boat.Speed.ToString("F1") : "0") +

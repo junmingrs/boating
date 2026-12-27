@@ -2326,8 +2326,8 @@ Transform:
   m_GameObject: {fileID: 2024339719297665121}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.28, y: -0.1, z: 0}
-  m_LocalScale: {x: 0.48, y: 0.055, z: 0.28}
+  m_LocalPosition: {x: -1.55, y: -0.1, z: 0}
+  m_LocalScale: {x: 0.42, y: 0.055, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8932838771661728838}
@@ -2406,7 +2406,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1.0000001}
   m_Center: {x: 0, y: -0.0000009536743, z: 0.0000076293945}
@@ -2441,7 +2441,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8296022218783686173}
+  m_Father: {fileID: 7350527178740832596}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1657194336724668432
 MeshFilter:
@@ -2661,6 +2661,41 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 0
   m_ApplyActiveColorSpace: 1
+--- !u!1 &3404011703463717750
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7350527178740832596}
+  m_Layer: 0
+  m_Name: Hull Visuals
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7350527178740832596
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3404011703463717750}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3611281366944728718}
+  - {fileID: 7021611331985165251}
+  - {fileID: 8756604916803624217}
+  - {fileID: 4080618592550291713}
+  m_Father: {fileID: 8296022218783686173}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3657822733938020599
 GameObject:
   m_ObjectHideFlags: 0
@@ -2692,7 +2727,7 @@ Transform:
   m_LocalScale: {x: 0.98, y: 0.58, z: 0.12}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8296022218783686173}
+  m_Father: {fileID: 7350527178740832596}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4876217950632939534
 MeshFilter:
@@ -2782,7 +2817,7 @@ Transform:
   m_LocalScale: {x: 1.45, y: 0.12, z: 0.42}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8296022218783686173}
+  m_Father: {fileID: 7350527178740832596}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3248983588627476868
 MeshFilter:
@@ -2869,8 +2904,8 @@ Transform:
   m_GameObject: {fileID: 3748496369650426445}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -1.15, y: 0, z: 0}
-  m_LocalScale: {x: 0.08, y: 1.25, z: 0.08}
+  m_LocalPosition: {x: -0.78, y: 0, z: 0}
+  m_LocalScale: {x: 0.08, y: 0.85, z: 0.08}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8932838771661728838}
@@ -2949,7 +2984,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 1
   m_Height: 2
@@ -3030,8 +3065,8 @@ Transform:
   m_GameObject: {fileID: 3912084941822491202}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.28, y: -0.1, z: 0}
-  m_LocalScale: {x: 0.48, y: 0.055, z: 0.28}
+  m_LocalPosition: {x: 1.55, y: -0.1, z: 0}
+  m_LocalScale: {x: 0.42, y: 0.055, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3617006492935162132}
@@ -3110,7 +3145,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1.0000001}
   m_Center: {x: 0, y: -0.0000009536743, z: 0.0000076293945}
@@ -5787,7 +5822,7 @@ Transform:
   m_LocalScale: {x: 0.46, y: 0.1, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8296022218783686173}
+  m_Father: {fileID: 7350527178740832596}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &8995248510647708159
 MeshFilter:
@@ -5921,8 +5956,8 @@ Transform:
   m_GameObject: {fileID: 8422933085184315192}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 1.15, y: 0, z: 0}
-  m_LocalScale: {x: 0.08, y: 1.25, z: 0.08}
+  m_LocalPosition: {x: 0.78, y: 0, z: 0}
+  m_LocalScale: {x: 0.08, y: 0.85, z: 0.08}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3617006492935162132}
@@ -6001,7 +6036,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 1
   m_Height: 2
@@ -6107,6 +6142,7 @@ GameObject:
   - component: {fileID: 2215470655902704212}
   - component: {fileID: 6703404690312780995}
   - component: {fileID: 8625077845024287695}
+  - component: {fileID: 5772283360977286057}
   m_Layer: 0
   m_Name: RowboatPlaceholder
   m_TagString: Untagged
@@ -6127,19 +6163,16 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3611281366944728718}
-  - {fileID: 7021611331985165251}
   - {fileID: 8932838771661728838}
   - {fileID: 3617006492935162132}
   - {fileID: 8882076045883993444}
   - {fileID: 8863137938726333103}
   - {fileID: 7618770530732515264}
-  - {fileID: 8756604916803624217}
-  - {fileID: 4080618592550291713}
   - {fileID: 5303529264328546288}
   - {fileID: 2046587700066513528}
   - {fileID: 3604457888027628294}
   - {fileID: 5280965339081820511}
+  - {fileID: 7350527178740832596}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &7842990539348705827
@@ -6176,7 +6209,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8866465279696435567}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: cae9aab60d9eebd7899c13ca5f0e9a72, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -6206,9 +6239,9 @@ MonoBehaviour:
   leftReverse: 15
   rightForward: 19
   rightReverse: 18
-  driveSeconds: 0.55
-  recoverySeconds: 0.25
-  response: 8
+  driveSeconds: 0.38
+  recoverySeconds: 0.16
+  response: 12
 --- !u!114 &5109965459739220112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6222,14 +6255,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rowing.Boat.RowingBoatController
   inputSource: {fileID: 7312130847152496341}
-  leftOarPoint: {x: -0.85, y: 0, z: -0.2}
-  rightOarPoint: {x: 0.85, y: 0, z: -0.2}
-  thrust: 85
+  leftOarPoint: {x: -0.75, y: 0, z: -0.2}
+  rightOarPoint: {x: 0.75, y: 0, z: -0.2}
+  thrust: 225
   reverseMultiplier: 0.7
-  forwardDrag: 7
-  lateralDrag: 35
-  angularDamping: 16
+  forwardDrag: 4
+  fastWaterDrag: 2.4
+  lateralDrag: 18
+  angularDamping: 27
+  idleAngularDamping: 18
+  pairedStrokeDamping: 110
+  maxImpactYawRate: 0.8
+  comfortableYawRate: 1
+  excessYawDrag: 650
   maxHorizontalSpeed: 9
+  speedLimitDrag: 400
 --- !u!114 &6339320344161246106
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6245,8 +6285,8 @@ MonoBehaviour:
   inputSource: {fileID: 7312130847152496341}
   leftPivot: {fileID: 8932838771661728838}
   rightPivot: {fileID: 3617006492935162132}
-  sweepDegrees: 35
-  response: 9
+  sweepDegrees: 40
+  response: 16
 --- !u!114 &2215470655902704212
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6295,3 +6335,20 @@ MonoBehaviour:
   rightSplash: {fileID: 7659318851910327096}
   waterHeight: -0.025
   particlesPerSecond: 13
+--- !u!114 &5772283360977286057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8866465279696435567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69ce637c657776a648947865f8841abd, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Rowing.Boat.RowingBoatVisualRock
+  visualRoot: {fileID: 7350527178740832596}
+  bobHeight: 0.045
+  pitchDegrees: 1.4
+  rollDegrees: 2
+  motionResponse: 6
