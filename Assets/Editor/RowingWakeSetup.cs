@@ -53,20 +53,20 @@ public static class RowingWakeSetup
         var trail = child.GetComponent<TrailRenderer>();
         if (trail == null) trail = child.gameObject.AddComponent<TrailRenderer>();
         trail.sharedMaterial = material;
-        trail.time = 1.15f;
-        trail.minVertexDistance = .22f;
-        trail.widthMultiplier = .42f;
+        trail.time = .48f;
+        trail.minVertexDistance = .16f;
+        trail.widthMultiplier = .32f;
         trail.widthCurve = new AnimationCurve(
-            new Keyframe(0f, .25f), new Keyframe(.5f, 1f), new Keyframe(1f, 0f));
+            new Keyframe(0f, 0f), new Keyframe(.5f, .85f), new Keyframe(1f, .55f));
         trail.colorGradient = new Gradient
         {
             colorKeys = new[] {
                 new GradientColorKey(Color.white, 0f),
                 new GradientColorKey(Color.white, 1f) },
             alphaKeys = new[] {
-                new GradientAlphaKey(.75f, 0f),
-                new GradientAlphaKey(.35f, .6f),
-                new GradientAlphaKey(0f, 1f) },
+                new GradientAlphaKey(0f, 0f),
+                new GradientAlphaKey(.7f, .5f),
+                new GradientAlphaKey(.5f, 1f) },
         };
         trail.emitting = false;
         trail.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;

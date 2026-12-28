@@ -15,12 +15,18 @@ namespace Rowing.Camera
 
         private bool firstPerson;
         private bool cooperative;
+        private float chaseFov;
+        private float firstPersonFov;
+        private float fovOffset;
         public bool Cooperative => cooperative;
         public bool FirstPerson => firstPerson;
+        public float FovOffset => fovOffset;
 
         private void Start()
         {
             cooperative = RowingGameSelection.Cooperative;
+            if (chase != null) chaseFov = chase.fieldOfView;
+            if (soloFirstPerson != null) firstPersonFov = soloFirstPerson.fieldOfView;
             RefreshCameras();
             if (boat != null)
                 chase.transform.SetPositionAndRotation(boat.TransformPoint(new Vector3(0f, 9f, -13f)),
@@ -42,6 +48,19 @@ namespace Rowing.Camera
                 RowingGameSelection.Cooperative = cooperative;
                 RefreshCameras();
             }
+            var mouse = Mouse.current;
+            if (mouse != null && (keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed))
+            {
+                float scroll = mouse.scroll.ReadValue().y;
+                if (Mathf.Abs(scroll) > .01f)
+                {
+                    // Wheel mice usually report 120 per notch; touchpads may send smaller deltas.
+                    float notches = Mathf.Abs(scroll) >= 10f ? scroll / 120f : scroll;
+                    fovOffset = Mathf.Clamp(fovOffset - Mathf.Clamp(notches, -3f, 3f) * 3f,
+                        -20f, 28f);
+                    ApplyFov();
+                }
+            }
         }
 
         private void LateUpdate()
@@ -58,6 +77,7 @@ namespace Rowing.Camera
         private void RefreshCameras()
         {
             if (chase == null || soloFirstPerson == null || leftFirstPerson == null || rightFirstPerson == null) return;
+            ApplyFov();
             chase.enabled = !firstPerson;
             soloFirstPerson.enabled = firstPerson && !cooperative;
             leftFirstPerson.enabled = firstPerson && cooperative;
@@ -72,6 +92,15 @@ namespace Rowing.Camera
                 var listener = camera.GetComponent<AudioListener>();
                 if (listener != null) listener.enabled = camera.enabled && camera != rightFirstPerson;
             }
+        }
+
+        private void ApplyFov()
+        {
+            if (chase != null) chase.fieldOfView = Mathf.Clamp(chaseFov + fovOffset, 40f, 100f);
+            float first = Mathf.Clamp(firstPersonFov + fovOffset, 40f, 100f);
+            if (soloFirstPerson != null) soloFirstPerson.fieldOfView = first;
+            if (leftFirstPerson != null) leftFirstPerson.fieldOfView = first;
+            if (rightFirstPerson != null) rightFirstPerson.fieldOfView = first;
         }
     }
 }

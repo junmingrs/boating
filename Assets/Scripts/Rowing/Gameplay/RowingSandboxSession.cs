@@ -164,7 +164,7 @@ namespace Rowing.Gameplay
             float footerWidth = Mathf.Min(960f, Screen.width - 16f);
             GUI.Box(new Rect(8f, Screen.height - 82f, footerWidth, 74f), "");
             GUI.Label(new Rect(16f, Screen.height - 68f, footerWidth - 16f, 62f),
-                "Q+E sync forward • Q/E alone steer • A+D reverse • C view • Tab mode • Esc pause • F recover • R retry\n" +
+                "Q+E forward • Q/E steer • A+D reverse • C view • Tab mode • Ctrl+wheel FOV • Esc pause • F recover • R retry\n" +
                 (cameraModes != null && cameraModes.Cooperative ? "CO-OP" : "SOLO") + "  |  " +
                 (cameraModes != null && cameraModes.FirstPerson ? "FIRST PERSON" : "THIRD PERSON") +
                 "  |  Speed " + (boat != null ? boat.Speed.ToString("F1") : "0") +

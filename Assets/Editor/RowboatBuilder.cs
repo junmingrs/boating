@@ -39,12 +39,12 @@ public static class RowboatBuilder
         for (int i = 0; i < z.Length - 1; i++)
         {
             float x0 = widths[i], x1 = widths[i + 1], z0 = z[i], z1 = z[i + 1];
-            Vector3 ol0 = new Vector3(-x0, .27f, z0), ol1 = new Vector3(-x1, .27f, z1);
-            Vector3 or0 = new Vector3(x0, .27f, z0), or1 = new Vector3(x1, .27f, z1);
+            Vector3 ol0 = new Vector3(-x0, .48f, z0), ol1 = new Vector3(-x1, .48f, z1);
+            Vector3 or0 = new Vector3(x0, .48f, z0), or1 = new Vector3(x1, .48f, z1);
             Vector3 bl0 = new Vector3(-x0 * .66f, -.48f, z0), bl1 = new Vector3(-x1 * .66f, -.48f, z1);
             Vector3 br0 = new Vector3(x0 * .66f, -.48f, z0), br1 = new Vector3(x1 * .66f, -.48f, z1);
-            Vector3 il0 = new Vector3(-x0 * .77f, .23f, z0), il1 = new Vector3(-x1 * .77f, .23f, z1);
-            Vector3 ir0 = new Vector3(x0 * .77f, .23f, z0), ir1 = new Vector3(x1 * .77f, .23f, z1);
+            Vector3 il0 = new Vector3(-x0 * .77f, .44f, z0), il1 = new Vector3(-x1 * .77f, .44f, z1);
+            Vector3 ir0 = new Vector3(x0 * .77f, .44f, z0), ir1 = new Vector3(x1 * .77f, .44f, z1);
             Vector3 fl0 = new Vector3(-x0 * .60f, -.18f, z0), fl1 = new Vector3(-x1 * .60f, -.18f, z1);
             Vector3 fr0 = new Vector3(x0 * .60f, -.18f, z0), fr1 = new Vector3(x1 * .60f, -.18f, z1);
             Quad(ol0, bl0, bl1, ol1);

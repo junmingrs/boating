@@ -25,10 +25,10 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _FlowSpeed: 0.35
+    - _FlowSpeed: 0.22
     m_Colors:
-    - _DeepColor: {r: 0.05, g: 0.34, b: 0.78, a: 1}
-    - _FoamColor: {r: 0.75, g: 0.96, b: 0.96, a: 1}
-    - _ShallowColor: {r: 0.12, g: 0.64, b: 0.82, a: 1}
+    - _DeepColor: {r: 0.045, g: 0.18, b: 0.21, a: 1}
+    - _FoamColor: {r: 0.3, g: 0.4, b: 0.36, a: 1}
+    - _ShallowColor: {r: 0.12, g: 0.26, b: 0.24, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
