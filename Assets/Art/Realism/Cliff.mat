@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cliff
+  m_Shader: {fileID: 4800000, guid: ce5f5410323857944891d419998e71d7, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _LAND_ON
+  - _LAYERS_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseBump:
+        m_Texture: {fileID: 2800000, guid: 26be1dd504a838a4792af7ebecb35bcb, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 6d4ea73809ca2ea40984aee41497fe15, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MudBump:
+        m_Texture: {fileID: 2800000, guid: 717deffbd27f96c4381b8831c4565a4b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MudMap:
+        m_Texture: {fileID: 2800000, guid: 939b79153d1c1a04b873738e403a18ee, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ShoreBump:
+        m_Texture: {fileID: 2800000, guid: 9c3d5a5189072dc438ade2774a3a2e41, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ShoreMap:
+        m_Texture: {fileID: 2800000, guid: 411db69b3fbba334cba533ddb0955c94, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SoilBump:
+        m_Texture: {fileID: 2800000, guid: fe682c2e3c98927418ef534419da712f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SoilMap:
+        m_Texture: {fileID: 2800000, guid: f7fc9590391df77439a3067d2eecdf87, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TopBump:
+        m_Texture: {fileID: 2800000, guid: 199e919ac370c5140a0fbc144c9fe0f5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TopMap:
+        m_Texture: {fileID: 2800000, guid: 26ef819dbb1939844872b5eb6f294fd4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Coat: 0
+    - _Land: 1
+    - _Layers: 1
+    - _Relief: 1.1
+    - _Shore: 1
+    - _Smoothness: 0.18
+    - _Tiling: 0.3
+    - _Top: 0.56
+    - _UseUV: 0
+    - _Wind: 0
+    m_Colors:
+    - _Color: {r: 0.8, g: 0.79, b: 0.77, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
