@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2be446e69449f549ac8b495e5a114c0, type: 3}
+  m_Name: Golden River
+  m_EditorClassIdentifier: Assembly-CSharp::RealisticWater.WaterLook
+  sky: {fileID: 2800000, guid: a81f0016f9d8f9f48885ece5a8c5db73, type: 3}
+  skySun: 36
+  skyBrightness: 0.44
+  sunHeight: 17
+  sunColor: {x: 5.3, y: 3.5, z: 1.85}
+  zenith: {x: 0.215, y: 0.355, z: 0.5}
+  horizon: {x: 0.62, y: 0.66, z: 0.59}
+  glow: {x: 1.4, y: 0.92, z: 0.46}
+  groundFog: 0.007
+  haze: 0.0011
+  fogDepth: 1.5
+  bed: {fileID: 2800000, guid: f08fbe73bc829524c90717803e1b2caf, type: 3}
+  bedBump: {fileID: 2800000, guid: 704559d80ec21f04db3f36ebc4bc00d6, type: 3}
+  water: {fileID: 2100000, guid: bc602f34372778c48b172620533cad07, type: 2}
+  waves:
+  - direction: 24.4
+    wavelength: 6.2
+    amplitude: 0.011
+    steepness: 0.85
+    speed: 0.75
+  - direction: -17.2
+    wavelength: 5.022
+    amplitude: 0.008632775
+    steepness: 0.85
+    speed: 0.75
+  - direction: 64.08
+    wavelength: 3.906
+    amplitude: 0.0064659794
+    steepness: 0.85
+    speed: 0.75
+  - direction: 3.2799997
+    wavelength: 3.2239997
+    amplitude: 0.00518557
+    steepness: 0.85
+    speed: 0.75
+  - direction: 78.8
+    wavelength: 2.5419998
+    amplitude: 0.003945428
+    steepness: 0.85
+    speed: 0.75
+  - direction: -38.32
+    wavelength: 2.139
+    amplitude: 0.0032350773
+    steepness: 0.85
+    speed: 0.75
+  - direction: 44.239998
+    wavelength: 1.7979999
+    amplitude: 0.0026494174
+    steepness: 0.85
+    speed: 0.75
+  - direction: -46
+    wavelength: 1.55
+    amplitude: 0.002233694
+    steepness: 0.85
+    speed: 0.75
+  mirrorScale: 0.4
+  mirrorShadows: 0
+  mirrorRenderer: 1
