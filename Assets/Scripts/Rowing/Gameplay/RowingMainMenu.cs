@@ -11,7 +11,7 @@ namespace Rowing.Gameplay
         private void OnGUI()
         {
             const float width = 400f;
-            const float height = 425f;
+            const float height = 465f;
             float scale = Mathf.Min(Screen.height * .8f / height, Screen.width * .9f / width);
             var previousMatrix = GUI.matrix;
             GUI.matrix = Matrix4x4.TRS(
@@ -47,6 +47,8 @@ namespace Rowing.Gameplay
                     StartGame(true);
                 GUI.enabled = true;
                 GUI.Label(new Rect(x, y + 342f, 360f, 28f), "Solo or co-op: both modes use the same boat.");
+                if (GUI.Button(new Rect(x, y + 376f, 360f, 36f), "Exit game"))
+                    Application.Quit();
             }
             finally
             {
