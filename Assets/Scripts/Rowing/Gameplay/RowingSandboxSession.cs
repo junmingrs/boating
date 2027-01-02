@@ -21,6 +21,8 @@ namespace Rowing.Gameplay
         private float elapsed;
         private bool finished;
         private bool paused;
+        private const string ControlsHiddenKey = "Rowing.ControlsHidden";
+        private bool controlsHidden;
         private int nextCheckpoint;
         public RowingRunResult? Result { get; private set; }
         public int CheckpointsPassed => nextCheckpoint;
@@ -28,6 +30,7 @@ namespace Rowing.Gameplay
 
         private void Awake()
         {
+            controlsHidden = PlayerPrefs.GetInt(ControlsHiddenKey) == 1;
             if (courseDefinition != null)
                 RowingGameSelection.Course = courseDefinition;
             if (boat != null)
@@ -56,6 +59,7 @@ namespace Rowing.Gameplay
                     Retry();
                     return;
                 }
+                if (keyboard.hKey.wasPressedThisFrame) ToggleControls();
                 if (keyboard.fKey.wasPressedThisFrame && !finished && boat != null)
                     RecoverBoat();
             }
@@ -111,6 +115,13 @@ namespace Rowing.Gameplay
             SceneManager.LoadScene("RowingMainMenu");
         }
 
+        /// <summary>Shows or hides the list of keys. The choice is remembered for the next run.</summary>
+        public void ToggleControls()
+        {
+            controlsHidden = !controlsHidden;
+            PlayerPrefs.SetInt(ControlsHiddenKey, controlsHidden ? 1 : 0);
+        }
+
         private void RecoverBoat()
         {
             var body = boat.GetComponent<Rigidbody>();
@@ -162,9 +173,13 @@ namespace Rowing.Gameplay
                 }
             }
             float footerWidth = Mathf.Min(960f, Screen.width - 16f);
-            GUI.Box(new Rect(8f, Screen.height - 82f, footerWidth, 74f), "");
-            GUI.Label(new Rect(16f, Screen.height - 68f, footerWidth - 16f, 62f),
-                "Q+E forward • Q/E steer • A+D reverse • C view • Tab mode • Ctrl+wheel FOV • Esc pause • F recover • R retry\n" +
+            float footerHeight = controlsHidden ? 40f : 74f, footerTop = Screen.height - 8f - footerHeight;
+            GUI.Box(new Rect(8f, footerTop, footerWidth, footerHeight), "");
+            // Clickable while the mouse is free (paused, co-op, third person); the mouse looks around in solo first person.
+            if (GUI.Button(new Rect(8f, footerTop - 34f, 160f, 30f), controlsHidden ? "Show controls (H)" : "Hide controls (H)"))
+                ToggleControls();
+            GUI.Label(new Rect(16f, footerTop + (controlsHidden ? 7f : 14f), footerWidth - 16f, footerHeight - 12f),
+                (controlsHidden ? "" : "Q+E forward • Q/E steer • A+D reverse • Mouse look • Ctrl+wheel zoom • C view • Tab mode • Esc pause • F recover • R retry\n") +
                 (cameraModes != null && cameraModes.Cooperative ? "CO-OP" : "SOLO") + "  |  " +
                 (cameraModes != null && cameraModes.FirstPerson ? "FIRST PERSON" : "THIRD PERSON") +
                 "  |  Speed " + (boat != null ? boat.Speed.ToString("F1") : "0") +
