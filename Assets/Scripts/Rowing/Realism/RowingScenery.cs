@@ -640,7 +640,12 @@ namespace Rowing.Realism
                 string label = source.name;
                 Transform parent = source.transform.parent;
                 bool inTree = parent != null && parent.name.StartsWith("Tree ", System.StringComparison.Ordinal);
-                if (label.Contains("Bank") || label.Contains("Narrowing") || label == "Grassland" || label == "Fork Island" ||
+                if (source.transform.root.name == "Shoreline Detail")
+                {
+                    // Hand-made land and water that this look replaces. Only the finish flag stays; colliders keep working.
+                    if (parent.name != "Finish Checkered Flag") source.enabled = false;
+                }
+                else if (label.Contains("Bank") || label.Contains("Narrowing") || label == "Grassland" || label == "Fork Island" ||
                     label == "Start Barrier" || label.StartsWith("Cliff ", System.StringComparison.Ordinal) || inTree)
                     source.enabled = false;
                 else if (label.StartsWith("Rock ", System.StringComparison.Ordinal))

@@ -15,6 +15,7 @@ namespace Rowing.Boat
         [SerializeField, Range(0f, 1f)] private float reverseMultiplier = 0.7f;
         [SerializeField, Min(0f)] private float forwardDrag = 7f;
         [SerializeField, Min(0f)] private float fastWaterDrag = 2.4f;
+        [SerializeField, Min(0f)] private float idleForwardDrag = 45f;
         [SerializeField, Min(0f)] private float lateralDrag = 35f;
         [SerializeField, Min(0f)] private float angularDamping = 16f;
         [SerializeField, Min(0f)] private float idleAngularDamping = 14f;
@@ -27,6 +28,7 @@ namespace Rowing.Boat
 
         private Rigidbody body;
         private IRowingInput input;
+        private float timeSinceStroke;
         public float Speed => body == null ? 0f : Vector3.ProjectOnPlane(body.linearVelocity, Vector3.up).magnitude;
 
         private void Awake()
@@ -61,14 +63,18 @@ namespace Rowing.Boat
             ApplyOar(sample.Left, leftOarPoint);
             ApplyOar(sample.Right, rightOarPoint);
 
+            float engagement = Mathf.Max(Mathf.Abs(sample.Left), Mathf.Abs(sample.Right));
+            timeSinceStroke = engagement > .05f ? 0f : timeSinceStroke + Time.fixedDeltaTime;
+            // The short recovery between held strokes is not a release.
+            float coastDrag = timeSinceStroke > .25f ? idleForwardDrag : 0f;
             Vector3 velocity = body.linearVelocity;
             Vector3 localVelocity = transform.InverseTransformDirection(velocity);
             body.AddForce(transform.TransformDirection(new Vector3(
                 -localVelocity.x * lateralDrag, 0f,
-                -localVelocity.z * (forwardDrag + Mathf.Abs(localVelocity.z) * fastWaterDrag))));
+                -localVelocity.z * (forwardDrag + coastDrag +
+                    Mathf.Abs(localVelocity.z) * fastWaterDrag))));
             // Let an active stroke swing the hull, but let the water settle
             // residual spin when both rowers release their oars.
-            float engagement = Mathf.Max(Mathf.Abs(sample.Left), Mathf.Abs(sample.Right));
             body.AddTorque(Vector3.up * (-body.angularVelocity.y *
                 (angularDamping + idleAngularDamping * (1f - engagement))));
             // Matching forward strokes straighten residual yaw without snapping

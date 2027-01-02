@@ -26,8 +26,12 @@ namespace Rowing.Camera
         private UnityEngine.Camera[] riders;
         private Vector3[] seats;
         private Quaternion[] rests;
+        private float chaseFov;
+        private float[] riderFovs;
+        private float fovOffset;
         public bool Cooperative => cooperative;
         public bool FirstPerson => firstPerson;
+        public float FovOffset => fovOffset;
 
         private void Start()
         {
@@ -37,6 +41,8 @@ namespace Rowing.Camera
             riders = new[] { soloFirstPerson, leftFirstPerson, rightFirstPerson };
             seats = System.Array.ConvertAll(riders, rider => rider != null ? rider.transform.localPosition : Vector3.zero);
             rests = System.Array.ConvertAll(riders, rider => rider != null ? rider.transform.localRotation : Quaternion.identity);
+            if (chase != null) chaseFov = chase.fieldOfView;
+            riderFovs = System.Array.ConvertAll(riders, rider => rider != null ? rider.fieldOfView : 60f);
             RefreshCameras();
             if (boat != null)
                 chase.transform.SetPositionAndRotation(boat.TransformPoint(new Vector3(0f, 9f, -13f)),
@@ -58,6 +64,19 @@ namespace Rowing.Camera
                 cooperative = !cooperative;
                 RowingGameSelection.Cooperative = cooperative;
                 RefreshCameras();
+            }
+            var mouse = Mouse.current;
+            if (mouse != null && (keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed))
+            {
+                float scroll = mouse.scroll.ReadValue().y;
+                if (Mathf.Abs(scroll) > .01f)
+                {
+                    // Wheel mice usually report 120 per notch; touchpads may send smaller deltas.
+                    float notches = Mathf.Abs(scroll) >= 10f ? scroll / 120f : scroll;
+                    fovOffset = Mathf.Clamp(fovOffset - Mathf.Clamp(notches, -3f, 3f) * 3f,
+                        -20f, 28f);
+                    ApplyFov();
+                }
             }
         }
 
@@ -107,6 +126,7 @@ namespace Rowing.Camera
         private void RefreshCameras()
         {
             if (chase == null || soloFirstPerson == null || leftFirstPerson == null || rightFirstPerson == null) return;
+            ApplyFov();
             chase.enabled = !firstPerson;
             soloFirstPerson.enabled = firstPerson && !cooperative;
             leftFirstPerson.enabled = firstPerson && cooperative;
@@ -121,6 +141,13 @@ namespace Rowing.Camera
                 var listener = camera.GetComponent<AudioListener>();
                 if (listener != null) listener.enabled = camera.enabled && camera != rightFirstPerson;
             }
+        }
+
+        private void ApplyFov()
+        {
+            if (chase != null) chase.fieldOfView = Mathf.Clamp(chaseFov + fovOffset, 40f, 100f);
+            for (int i = 0; i < riders.Length; i++)
+                if (riders[i] != null) riders[i].fieldOfView = Mathf.Clamp(riderFovs[i] + fovOffset, 40f, 100f);
         }
     }
 }

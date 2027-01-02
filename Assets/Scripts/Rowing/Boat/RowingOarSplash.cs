@@ -45,6 +45,9 @@ namespace Rowing.Boat
         {
             if (blade == null || splash == null) return;
             var p = blade.position;
+            // A folded blade is inside the boat; only outboard strokes splash.
+            if (Mathf.Abs(transform.InverseTransformPoint(p).x) < 1.03f) return;
+            if (p.y > waterHeight + .2f) return;
             splash.transform.position = new Vector3(p.x, waterHeight, p.z);
             // No spray during recovery or idle; a held drive creates small
             // repeated splashes in time with the existing stroke cycle.

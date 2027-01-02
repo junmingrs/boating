@@ -10,6 +10,7 @@ namespace Rowing.Boat
         [SerializeField] private Transform rightPivot;
         [SerializeField, Range(0f, 65f)] private float sweepDegrees = 35f;
         [SerializeField, Min(0.1f)] private float response = 9f;
+        [SerializeField, Range(0f, 70f)] private float bladeDipDegrees = 50f;
 
         private IRowingInput input;
 
@@ -40,10 +41,12 @@ namespace Rowing.Boat
         private void Animate(Transform pivot, float stroke, float side)
         {
             if (pivot == null) return;
-            // A drive sweeps backward, then the blade returns while input recovers.
-            Quaternion target = Quaternion.Euler(0f, side * stroke * sweepDegrees, 0f);
-            pivot.localRotation = Quaternion.Slerp(
-                pivot.localRotation, target, 1f - Mathf.Exp(-response * Time.deltaTime));
+            // Keep the oar perpendicular across the gunwale at rest. Sweep and
+            // dip around the fixed mount instead of folding it into the hull.
+            var target = Quaternion.Euler(0f, side * stroke * sweepDegrees,
+                -side * Mathf.Abs(stroke) * bladeDipDegrees);
+            pivot.localRotation = Quaternion.Slerp(pivot.localRotation, target,
+                1f - Mathf.Exp(-response * Time.deltaTime));
         }
     }
 }

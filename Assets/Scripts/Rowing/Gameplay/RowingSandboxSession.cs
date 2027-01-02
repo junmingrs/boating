@@ -179,7 +179,7 @@ namespace Rowing.Gameplay
             if (GUI.Button(new Rect(8f, footerTop - 34f, 160f, 30f), controlsHidden ? "Show controls (H)" : "Hide controls (H)"))
                 ToggleControls();
             GUI.Label(new Rect(16f, footerTop + (controlsHidden ? 7f : 14f), footerWidth - 16f, footerHeight - 12f),
-                (controlsHidden ? "" : "Q+E sync forward • Q/E alone steer • A+D reverse • Mouse look • C view • Tab mode • Esc pause • F recover • R retry\n") +
+                (controlsHidden ? "" : "Q+E forward • Q/E steer • A+D reverse • Mouse look • Ctrl+wheel zoom • C view • Tab mode • Esc pause • F recover • R retry\n") +
                 (cameraModes != null && cameraModes.Cooperative ? "CO-OP" : "SOLO") + "  |  " +
                 (cameraModes != null && cameraModes.FirstPerson ? "FIRST PERSON" : "THIRD PERSON") +
                 "  |  Speed " + (boat != null ? boat.Speed.ToString("F1") : "0") +
