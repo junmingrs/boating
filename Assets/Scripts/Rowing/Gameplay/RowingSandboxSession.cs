@@ -84,6 +84,9 @@ namespace Rowing.Gameplay
             if (finished || countdown > 0f || nextCheckpoint < CheckpointCount) return;
             finished = true;
             boat.enabled = false;
+            // The disabled controller no longer applies water drag, so the body itself coasts to a stop.
+            var body = boat.GetComponent<Rigidbody>();
+            body.linearDamping = body.angularDamping = 1f;
             var course = RowingGameSelection.Course;
             Result = new RowingRunResult(elapsed, collisions != null ? collisions.Count : 0,
                 cameraModes != null && cameraModes.Cooperative, course != null ? course.CourseId : "training",
@@ -135,6 +138,7 @@ namespace Rowing.Gameplay
         private void OnGUI()
         {
             var style = new GUIStyle(GUI.skin.label) { fontSize = 18, normal = { textColor = Color.white } };
+            var boxStyle = new GUIStyle(GUI.skin.box) { fontSize = 18, normal = { textColor = Color.white } };
             if (mapTexture != null)
             {
                 float mapSize = Mathf.Clamp(Screen.width * 0.115f, 170f, 256f);
@@ -145,7 +149,7 @@ namespace Rowing.Gameplay
             string status = finished ? "FINISHED" : paused ? "PAUSED" :
                 countdown > 0f ? Mathf.CeilToInt(countdown).ToString() :
                 elapsed.ToString("F1") + " s";
-            GUI.Box(new Rect(Screen.width - 165f, 8f, 157f, 35f), status);
+            GUI.Box(new Rect(Screen.width - 165f, 8f, 157f, 35f), status, boxStyle);
             if (finished || paused)
             {
                 const float width = 270f;
@@ -163,7 +167,7 @@ namespace Rowing.Gameplay
                           "Collisions: " + Result.Value.Collisions + "\n" +
                           Result.Value.Difficulty + " / " + (Result.Value.Cooperative ? "Co-op" : "Solo")
                         : "PAUSED";
-                    GUI.Box(new Rect(0f, 0f, width, height), summary);
+                    GUI.Box(new Rect(0f, 0f, width, height), summary, boxStyle);
                     if (GUI.Button(new Rect(15f, 75f, 115f, 40f), "Retry")) Retry();
                     if (GUI.Button(new Rect(140f, 75f, 115f, 40f), "Main menu")) ReturnToMenu();
                 }
@@ -172,7 +176,7 @@ namespace Rowing.Gameplay
                     GUI.matrix = previousMatrix;
                 }
             }
-            float footerWidth = Mathf.Min(960f, Screen.width - 16f);
+            float footerWidth = Mathf.Min(1040f, Screen.width - 16f);
             float footerHeight = controlsHidden ? 40f : 74f, footerTop = Screen.height - 8f - footerHeight;
             GUI.Box(new Rect(8f, footerTop, footerWidth, footerHeight), "");
             // Clickable while the mouse is free (paused, co-op, third person); the mouse looks around in solo first person.
